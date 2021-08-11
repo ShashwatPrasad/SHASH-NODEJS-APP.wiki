@@ -1,7 +1,7 @@
 Welcome to the SHASH-ANZX-APP wiki!
 
 
-Mode.js app On Standalone VM deployment: 
+Node.js app On Standalone VM deployment: 
 ------------------------------------------------------------------
 1. Preq sites Node 14 isnalled ( curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash - && sudo apt install nodejs && node --version && npm install && npm install express) 
    create a new directory where all the files would live. In this directory create a package.json file that describes your app and its dependencies:
@@ -37,21 +37,21 @@ b. When ever changes of code or file on local , update the remote GIT on Github 
 ---------------------
 6. create work flow file having details of action ".github/workflows/4.js.yml"
 
-# Runs a set of commands using the runners shell --> using the Container provided by GITHUB as stand alone system for this exercise. 
+# Runs a set of commands using the runners shell --> using the Container provided by GITHUB as stand alone system for this excercise. 
       - name: Run a multi-line script
         run: |
           npm install express
           ifconfig -a
           route -n
-          node main.js & ( to run the node Js on background) 
-          ps -ef | grep 'node main.js' | awk '{print $2}' ( the process associated with js app) 
+          node main.js &
+          ps -ef | grep 'node main.js' | awk '{print $2}'
           netstat -tnlp
-          sleep 10s 
+          sleep 10s
           netstat -tnlp
-          curl http://localhost:8081/listapp 
+          curl http://localhost:8081/listapp
            echo Please use the https://IP:8081/lisport to get the output
           sleep 1m
-          for n in $(ps -ef | grep 'node main.js' | awk 'NR==1 {print $2}'); do echo "######## killing $n########"; ps -ef | grep $n && kill -9 $n && ps -ef | grep $n ; done  ( this will terminate the Process in 1minute and resource will be freed) 
+          for n in $(ps -ef | grep 'node main.js' | awk 'NR==1 {print $2}'); do echo "######## killing $n########"; ps -ef | grep $n && kill -9 $n && ps -ef | grep $n ; done
 
 7. Execte the worflow and check the results:
 
@@ -66,8 +66,9 @@ sample output:
 
 
 -------------------------------
-8 Dockarise your app ( Pre req Docker installed) 
+ Dockarise your app ( Pre req Docker installed) 
 -----------------------------
+
 a. Create an empty file called Dockerfile: ( open port , cmd to execute , req package/library installation) 
 b. docker build . -t shashwat/anzx-demo
 c. docker images docker run -p 49155:8081 -d shashwat/anzx-demo
@@ -97,8 +98,9 @@ root@shahswat:~/NJS/SHASH-ANZX-APP# docker ps
 CONTAINER ID   IMAGE                 COMMAND                  CREATED         STATUS         PORTS                                         NAMES
 7a4c4a13b781   shash/anzx-test-app   "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes   0.0.0.0:49155->8081/tcp, :::49155->8081/tcp
 
-----------------------------------------------
-9. Export the image to external repo ( Azure Container Repo)  ( file size less than 25 MB wil be uploaded on Git Hub ) in this case we have 350MB of image file.
+------------------------------------------------------------------------------------------
+Export the image to external repo ( Azure Container Repo) 
+( file size less than 25 MB wil be uploaded on Git Hub ) in this case we have 350MB of image file.
 
   docker save -o /root/NJS/SHASH-ANZX-APP/anzx-test-app.tar shash/anzx-test-app
 
@@ -106,9 +108,9 @@ CONTAINER ID   IMAGE                 COMMAND                  CREATED         ST
 11. docker login shashwatprasad.azurecr.io --username ShashwatPrasad --password xxxxx
 12. docker push shashwatprasad.azurecr.io/anzx-test-app
 
-
+--------------------------------------------------------------------------------------------
 K8 Deployment: ( prereq K8 cluster should be deployed) 
-
+------------------------------------------------------
 az account set --subscription XXXXXX  ( to access K8 using Bash CLI)
 az aks get-credentials --resource-group sh1 --name shashwatk8 ( to access K8 using Bash CLI)
 
